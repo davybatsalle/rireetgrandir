@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f3">
+  <meta name="description" content="Espace privé des membres de l'association Rire et Grandir.">
+  <title>Espace membre — Rire et Grandir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="member.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-config.js"></script>
+  <script defer src="member.js"></script>
+</head>
+<body class="member-page">
+  <header class="site-header member-header">
+    <a class="brand" href="index.html" aria-label="Retour au site Rire et Grandir">
+      <img src="assets/rire-grandir-header.png" alt="Rire et Grandir, Roquebrune-sur-Argens et alentours">
+    </a>
+    <a class="nav-cta" href="index.html">Retour au site <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="member-main">
+    <section class="member-intro">
+      <div class="intro-label"><span>ESPACE PRIVÉ</span> RIRE ET GRANDIR</div>
+      <h1>Bonjour,<br><em>et bienvenue.</em></h1>
+      <p>Gérez votre profil, partagez vos nouvelles et échangez avec les familles.</p>
+    </section>
+
+    <p class="member-alert" id="member-message" role="status" aria-live="polite" hidden></p>
+    <p class="member-alert warning" id="configuration-warning" hidden></p>
+
+    <section class="member-card login-card" id="login-view">
+      <h2>Se connecter</h2>
+      <p>Les comptes sont créés par l'association. Si vous n'avez pas encore reçu d'invitation, contactez l'administratrice.</p>
+      <form id="login-form">
+        <label>Adresse e-mail<input name="email" type="email" autocomplete="username" required></label>
+        <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button button-dark" type="submit">Connexion <span aria-hidden="true">↗</span></button>
+      </form>
+      <button class="forgot-password" id="forgot-password" type="button">Mot de passe oublié ?</button>
+    </section>
+
+    <section class="member-card login-card" id="password-recovery" hidden>
+      <h2>Choisir un nouveau mot de passe</h2>
+      <form id="password-form">
+        <label>Nouveau mot de passe<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+        <button class="button button-dark" type="submit">Enregistrer le mot de passe <span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
+
+    <section class="member-dashboard" id="dashboard-view" hidden>
+      <div class="dashboard-heading">
+        <div><p class="member-eyebrow">ESPACE PERSONNEL</p><h2>Mon tableau de bord</h2><p id="signed-in-email"></p></div>
+        <button class="button button-outline" id="sign-out" type="button">Déconnexion</button>
+      </div>
+
+      <section class="member-card">
+        <div class="card-heading"><div><p class="member-eyebrow">VOTRE FICHE PUBLIQUE</p><h2>Mon profil</h2></div><span class="status-pill" id="profile-status"></span></div>
+        <p class="privacy-note">Les informations de ce formulaire sont visibles publiquement après validation. Pour protéger votre vie privée, indiquez un emplacement approximatif plutôt que votre adresse personnelle.</p>
+        <form id="profile-form" class="member-form">
+          <label>Nom affiché<input name="display_name" maxlength="100" required></label>
+          <div class="form-row">
+            <label>Ville<input name="city" maxlength="100" required></label>
+            <label>Quartier<input name="neighborhood" maxlength="100"></label>
+          </div>
+          <label>Présentation<textarea name="bio" rows="5" maxlength="2000"></textarea></label>
+          <div class="form-row">
+            <label>Latitude<input name="latitude" type="number" step="any" min="-90" max="90"></label>
+            <label>Longitude<input name="longitude" type="number" step="any" min="-180" max="180"></label>
+          </div>
+          <label>URL de votre photo<input name="photo_url" type="url" placeholder="https://..." maxlength="500"></label>
+          <label>Lien vers vos réseaux sociaux<input name="social_url" type="url" placeholder="https://..." maxlength="500"></label>
+          <div class="form-row">
+            <label>Téléphone public (facultatif)<input name="public_phone" type="tel" maxlength="30"></label>
+            <label>E-mail public (facultatif)<input name="public_email" type="email" maxlength="254"></label>
+          </div>
+          <label>Mots-clés, séparés par des virgules<input name="tags" maxlength="300" placeholder="Sorties nature, éveil musical"></label>
+          <label>Disponibilités<input name="availability" maxlength="120" placeholder="Me contacter"></label>
+          <button class="button button-dark" type="submit">Enregistrer mon profil <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+
+      <section class="member-card">
+        <div class="card-heading"><div><p class="member-eyebrow">PARTAGER AVEC LES FAMILLES</p><h2>Mes articles</h2></div></div>
+        <form id="article-form" class="member-form">
+          <input name="id" type="hidden">
+          <label>Titre<input name="title" maxlength="160" required></label>
+          <label>Rubrique
+            <select name="category" required>
+              <option value="Conseils parents">Conseils parents</option>
+              <option value="Éveil & activités">Éveil & activités</option>
+              <option value="Vie de l'association">Vie de l'association</option>
+            </select>
+          </label>
+          <label>Résumé<textarea name="excerpt" rows="2" maxlength="300"></textarea></label>
+          <label>Image de couverture (URL facultative)<input name="cover_url" type="url" placeholder="https://..." maxlength="500"></label>
+          <label>Article<textarea name="content" rows="8" required></textarea></label>
+          <div class="form-actions">
+            <button class="button button-outline" type="submit" data-action="draft">Enregistrer le brouillon</button>
+            <button class="button button-dark" type="submit" data-action="submit">Enregistrer et soumettre</button>
+            <button class="button button-text" id="cancel-edit" type="button" hidden>Annuler la modification</button>
+          </div>
+        </form>
+        <div class="member-article-list" id="member-articles"></div>
+      </section>
+
+      <section class="member-card admin-card" id="admin-tools" hidden>
+        <p class="member-eyebrow">MODÉRATION</p><h2>À valider</h2>
+        <h3>Profils en attente</h3><div id="pending-profiles"></div>
+        <h3>Articles à relire</h3><div id="pending-articles"></div>
+      </section>
+    </section>
+  </main>
+  <footer class="member-footer"><a href="index.html">← Retour au site public</a><span>Rire et Grandir · Accès réservé aux membres</span></footer>
+</body>
+</html>

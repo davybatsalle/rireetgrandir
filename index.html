@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f3">
+  <meta name="description" content="Rire et Grandir, une association d'assistantes maternelles engagées pour le bien-être et l'éveil des tout-petits.">
+  <title>Rire et Grandir — Grandir ensemble, tout simplement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Rire et Grandir, accueil">
+      <img src="assets/rire-grandir-header.png" alt="Rire et Grandir, association d'assistantes maternelles de Roquebrune-sur-Argens et alentours">
+    </a>
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <div class="site-tabs" role="tablist" aria-label="Sections du site">
+        <button class="site-tab" id="tab-association" type="button" role="tab" aria-controls="association" aria-selected="true" tabindex="0" data-tab="association">L'association</button>
+        <button class="site-tab" id="tab-annuaire" type="button" role="tab" aria-controls="panel-annuaire" aria-selected="false" tabindex="-1" data-tab="annuaire">Les assistantes maternelles</button>
+        <button class="site-tab" id="tab-conseils" type="button" role="tab" aria-controls="conseils" aria-selected="false" tabindex="-1" data-tab="conseils">Conseils & actualités</button>
+      </div>
+      <a class="nav-cta" href="espace-membre.html">Espace membre <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> GRANDIR ENSEMBLE, TOUT SIMPLEMENT</div>
+        <h1>Un petit monde<br>pour <em>bien grandir.</em></h1>
+        <p class="hero-copy">Des assistantes maternelles passionnées, une association qui crée du lien et mille façons d'accompagner les premiers pas de vos enfants.</p>
+        <div class="hero-actions">
+          <button class="button button-dark" type="button" data-open-tab="annuaire">Trouver une assistante <span aria-hidden="true">↗</span></button>
+          <button class="text-link" type="button" data-open-tab="association">Découvrir l'association <span aria-hidden="true">↓</span></button>
+        </div>
+        <div class="hero-note"><span class="note-avatars" aria-hidden="true"><i>☀</i><i>♡</i><i>✿</i></span><span>Des professionnelles près de chez vous<br><strong>et à l'écoute de chaque famille</strong></span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration d'un enfant qui joue dans un jardin">
+        <div class="art-sun"></div><div class="art-blob"></div>
+        <div class="art-card art-card-top"><span>♡</span> Grandir à son rythme</div>
+        <div class="art-card art-card-bottom"><span>✿</span> Un accueil tout doux</div>
+        <div class="art-illustration">
+          <div class="art-window"><span></span><span></span><span></span><span></span></div>
+          <div class="plant plant-one"><i></i><i></i><i></i><b></b></div>
+          <div class="plant plant-two"><i></i><i></i><b></b></div>
+          <div class="child"><div class="child-hair"></div><div class="child-head"><i></i><i></i><b></b></div><div class="child-body"></div><div class="child-arm"></div><div class="child-leg leg-one"></div><div class="child-leg leg-two"></div></div>
+          <div class="toy toy-one">✦</div><div class="toy toy-two">●</div>
+          <div class="art-floor"></div>
+        </div>
+        <div class="art-sparkle sparkle-one">✳</div><div class="art-sparkle sparkle-two">✦</div>
+      </div>
+    </section>
+
+    <p class="backend-status" id="backend-status" role="status" aria-live="polite" hidden></p>
+
+    <section class="intro section-wrap tab-panel" id="association" role="tabpanel" aria-labelledby="tab-association" tabindex="0">
+      <div class="intro-label"><span>01</span> QUI SOMMES-NOUS ?</div>
+      <div class="intro-main">
+        <h2>Un réseau de cœur,<br><em>au service des petits.</em></h2>
+        <div class="intro-text"><p>Rire et Grandir réunit des assistantes maternelles qui partagent une même envie : offrir aux enfants un accueil bienveillant, stimulant et plein de découvertes.</p><a class="underlined-link" href="#contact">En savoir plus sur l'association <span>↗</span></a></div>
+      </div>
+      <div class="values-row">
+        <article class="value-card"><span class="value-icon peach">✿</span><div><h3>À taille humaine</h3><p>Une relation de confiance avec chaque famille, au quotidien.</p></div></article>
+        <article class="value-card"><span class="value-icon green">☼</span><div><h3>Éveiller en douceur</h3><p>Des moments de jeu, de partage et de belles découvertes.</p></div></article>
+        <article class="value-card"><span class="value-icon lilac">♡</span><div><h3>Grandir ensemble</h3><p>Des professionnelles qui échangent et avancent en équipe.</p></div></article>
+      </div>
+    </section>
+
+    <div class="tab-panel" id="panel-annuaire" role="tabpanel" aria-labelledby="tab-annuaire" tabindex="0" hidden>
+    <section class="directory-section" id="annuaire">
+      <div class="section-wrap">
+        <div class="section-heading">
+            <div><div class="intro-label"><span>02</span> NOTRE PETIT RÉSEAU</div><h2>Les personnes<br>qui <em>prennent soin.</em></h2></div>
+            <p>Découvrez les assistantes maternelles de l'association à Roquebrune-sur-Argens et aux alentours.</p>
+        </div>
+        <div class="directory-layout">
+          <div class="directory-main">
+            <div class="directory-toolbar">
+              <label class="search-box"><span aria-hidden="true">⌕</span><input id="directory-search" type="search" placeholder="Nom, ville ou mot-clé" aria-label="Rechercher une assistante maternelle"></label>
+              <label class="select-wrap"><span class="sr-only">Trier les assistantes</span><select id="sort-select"><option value="name">Trier : nom</option><option value="city">Trier : ville</option></select></label>
+            </div>
+            <div class="directory-results"><span id="result-count">3 professionnelles</span><button class="nearby-button" id="nearby-button"><span aria-hidden="true">⌖</span> Autour de moi</button></div>
+            <div class="provider-grid" id="provider-grid" aria-live="polite"></div>
+            <p class="demo-notice" id="demo-profile-notice" hidden>Les profils marqués « EXEMPLE » sont fictifs et servent uniquement à tester le site. Ils ne représentent pas des membres de l’association.</p>
+          </div>
+          <aside class="instagram-panel" aria-label="Instagram">
+            <div class="insta-heading"><div><span class="insta-icon">◎</span><h3>La vie de l'asso</h3></div><span class="insta-label">SUR INSTAGRAM</span></div>
+            <p>Des petits instants, des grandes découvertes.</p>
+            <div class="insta-grid" id="instagram-grid"></div>
+            <a class="instagram-link" id="instagram-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Suivre nos aventures <span>↗</span></a>
+            <p class="instagram-note">Le fil Instagram sera disponible dès que le compte officiel sera renseigné.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-section section-wrap" id="carte">
+      <div class="map-copy">
+        <div class="intro-label"><span>03</span> JUSTE À CÔTÉ</div>
+        <h2>Le bon accueil,<br><em>près de chez vous.</em></h2>
+        <p>Explorez la carte et repérez les assistantes maternelles de l'association. Autorisez la localisation pour voir celles qui sont à proximité.</p>
+        <button class="button button-dark" id="map-locate-button">Me localiser <span aria-hidden="true">⌖</span></button>
+        <div class="map-legend"><span></span> Assistantes maternelles <span class="you-dot"></span> Votre position</div>
+      </div>
+      <div class="map-frame"><div id="map" role="application" aria-label="Carte des assistantes maternelles"></div><div class="map-overlay" id="map-fallback">La carte nécessite une connexion internet. Consultez les profils ci-dessus pour leurs coordonnées.</div></div>
+    </section>
+    </div>
+
+    <section class="articles-section tab-panel" id="conseils" role="tabpanel" aria-labelledby="tab-conseils" tabindex="0" hidden>
+      <div class="section-wrap">
+        <div class="section-heading articles-heading">
+          <div><div class="intro-label"><span>04</span> LE CARNET DES PARENTS</div><h2>Des repères pour<br><em>les petits et les grands.</em></h2></div>
+          <p>Des idées, des conseils et des ressources pour accompagner sereinement les premières années.</p>
+        </div>
+        <div class="article-filters" role="group" aria-label="Filtrer les articles">
+          <button class="filter-chip active" data-category="Tous">Tout lire</button>
+          <button class="filter-chip" data-category="Conseils parents">Conseils parents</button>
+          <button class="filter-chip" data-category="Éveil & activités">Éveil & activités</button>
+          <button class="filter-chip" data-category="Vie de l'association">Vie de l'association</button>
+        </div>
+        <div class="article-grid" id="article-grid"></div>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact">
+      <div class="contact-shape">✿</div>
+      <div class="contact-copy"><div class="intro-label"><span>05</span> ON FAIT CONNAISSANCE ?</div><h2>Une question, une envie<br><em>de nous rejoindre ?</em></h2><p>Familles, professionnelles, partenaires : notre porte est ouverte. Écrivez-nous, nous serons ravies d'échanger.</p></div>
+      <a class="button button-dark contact-button" href="mailto:bonjour@rireetgrandir.fr">Écrire à l'association <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#accueil" aria-label="Rire et Grandir, accueil"><img src="assets/rire-grandir-header.png" alt="Rire et Grandir, Roquebrune-sur-Argens et alentours"></a>
+    <p>Les premières années, ensemble. <span>© <span id="year"></span> Rire et Grandir</span></p>
+    <a href="mailto:bonjour@rireetgrandir.fr">Nous contacter ↗</a>
+  </footer>
+
+  <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="dialog-name">
+    <button class="dialog-close" aria-label="Fermer">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>
